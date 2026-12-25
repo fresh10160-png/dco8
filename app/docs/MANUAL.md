@@ -2,8 +2,8 @@
 
 ## The panel
 
-| | |
-|---|---|
+| Control | What it does |
+| --- | --- |
 | PRESETS | the next sound: A1 .. F8 are DCO-8's, G1 .. P8 yours |
 | ALGORITHM | the next bank |
 | SELECT | the next page |
@@ -19,11 +19,17 @@
 A second press of a button is its next page. The eight bars at the bottom are the voices: red the upper tone's, amber the
 lower's.
 
+![HOME: the sound's number, its wave and four knobs](img/home.png "HOME")
+
+![EDIT, VCF: the filter's curve, and behind it where its envelope has it now](img/vcf.png "EDIT, VCF")
+
 ## Split and dual
 
 HOME twice, KEYBOARD: SPLIT gives the keys below SPLIT POINT to the lower tone, DUAL gives every key both. Each has its own
 sound: press SEL, then turn PRESETS. SPLIT ASSIGN says how many voices each has. SPREAD (HOME, third page) moves them apart:
 at 99 the lower is left and the upper right, as on the original's two outputs.
+
+![A split: the lower tone amber, the upper red](img/split.png "HOME, PERFORMANCE")
 
 ## Keys
 
@@ -35,6 +41,8 @@ notes with every key. HOLD keeps a chord until you play the next.
 1. SEQ, choose a MEMORY, press REC, play. It starts with your first key.
 2. REC again: the take becomes whole bars and plays round. PLAY stops it.
 3. REC while it plays: what you add goes on top.
+
+![The sequencer: a bar of ten notes](img/seq.png "SEQ")
 
 - STRAIGHTEN moves the notes to the grid as they play; AS PLAYED brings them back.
 - CLICK counts a bar in and ticks while you record. BEATS A BAR can change while the memory is empty.
