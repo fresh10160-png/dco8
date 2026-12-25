@@ -850,23 +850,24 @@ static void thick(int32_t x0, int32_t y0, int32_t x1, int32_t y1, uint16_t c)
 }
 
 /* what comes out, standing still on its way up through zero */
+static int8_t scope[256];                 /* one moment of it for both halves of the picture */
 static void draw_scope(int32_t x0, int32_t w)
 {
-    uint32_t at = eng_scope_at, i, from = 0;
+    uint32_t at = 0, i, from = 0;
     int32_t py = 0, x, mid = (P0 + P1) / 2, pk = 8, n = w / 2;
     for (i = 0; i < 256u; i++) {
-        int32_t v = eng_scope[i];
+        int32_t v = scope[i];
         v = v < 0 ? -v : v;
         pk = v > pk ? v : pk;
     }
     for (i = 1; i < 256u - (uint32_t)n; i++)
-        if (eng_scope[(at + i - 1u) & 255u] < 0 && eng_scope[(at + i) & 255u] >= 0) {
+        if (scope[(at + i - 1u) & 255u] < 0 && scope[(at + i) & 255u] >= 0) {
             from = i;
             break;
         }
     cv_rect(x0, mid, w, 1, DIM);
     for (x = 0; x < n; x++) {
-        int32_t v = eng_scope[(at + from + (uint32_t)x) & 255u], y = mid - v * 29 / (pk < 24 ? 24 : pk);
+        int32_t v = scope[(at + from + (uint32_t)x) & 255u], y = mid - v * 29 / (pk < 24 ? 24 : pk);
         if (x)
             thick(x0 + 2 * x - 2, py, x0 + 2 * x, y, ink());
         py = y;
@@ -1130,7 +1131,9 @@ static void draw_text_page(void)
 
 static void draw_picture(void)
 {
-    int32_t half;
+    int32_t half, k, at0 = eng_scope_at;
+    for (k = 0; k < 256; k++)
+        scope[k] = eng_scope[(at0 + k) & 255];
     for (half = 0; half < 2; half++) {
         const page_t *p = page();
         uint32_t i, n = 0, at = 0;
