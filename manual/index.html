@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCO-8: DCO-8: the manual</title>
+<meta name="description" content="DCO-8: the manual for DCO-8, a firmware for the M-VAVE FM-1.">
+<style>
+/* paper and ink: warm white paper, ink-blue type, vermilion for what is played, mustard for asides; a shade of the
+   paper for code and callouts (CTL-1's; a firmware may restyle its site) */
+:root {
+  --paper: #fbf8f1; --sheet: #efe9dc; --rule: #ddd4c2; --ink: #1e2b5a; --muted: #5d6585;
+  --hot: #e5482e; --hot-t: #f8d3c9; --cool: #d9a21b; --cool-t: #f5e4b8;
+  --hot-ink: #c23a22;                                 /* the vermilion as text: 4.5:1 on the paper */
+  color-scheme: light;
+}
+body {
+  background: var(--paper); color: var(--ink); margin: 0;
+  font: 400 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding-inline: 16px; padding-block: 32px 64px;
+}
+main { max-width: 46rem; margin: 0 auto; }
+.page > .site { max-width: 46rem; margin-inline: auto; }
+main:focus { outline: none; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .4rem; letter-spacing: .02em; }
+h2 { font-size: 1.3rem; font-weight: 700; margin: 3rem 0 .8rem; padding-top: .8rem; border-top: 2px solid var(--ink); }
+h2 .num { color: var(--hot); margin-right: .5em; font-variant-numeric: tabular-nums; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 2rem 0 .5rem; }
+p, li { max-width: 65ch; }
+p { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; margin: 0 0 1rem; }
+li { margin: .2rem 0; }
+li::marker { color: var(--hot); }
+strong { font-weight: 700; }
+a { color: var(--ink); text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--hot-t); }
+:focus-visible { outline: 3px solid var(--hot-ink); outline-offset: 2px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 0 0 6px 6px; z-index: 1; }
+.skip:focus { top: 0; }
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--sheet); padding: .08em .35em; border-radius: 3px; }
+pre { background: var(--sheet); border-radius: 6px; padding: 14px 16px; overflow-x: auto; line-height: 1.45; margin: 0 0 1.2rem; }
+pre code { background: none; padding: 0; font-size: inherit; }
+hr { display: none; }
+.table { overflow-x: auto; margin: 0 0 1.3rem; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .45rem .7rem .45rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:first-child { white-space: nowrap; }
+.lede { margin-bottom: 1.6rem; }
+.status { background: var(--sheet); border-radius: 6px; padding: 12px 16px; }
+.status p { margin: 0; }
+.site { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.2rem; margin: 0 0 1.6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+.site .home { font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-decoration: none; }
+.site .home:hover { color: var(--hot-ink); background: none; }
+.site nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .92rem; }
+.site nav a { color: var(--ink); text-underline-offset: 3px; }
+.site nav a[aria-current] { text-decoration: none; color: var(--hot-ink); }
+a.home { color: inherit; text-decoration: none; }
+a.home:hover { background: none; color: var(--hot-ink); }
+main > a.home { display: inline-block; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.callout { border-left: 4px solid var(--cool); background: var(--cool-t); padding: 10px 16px; margin: 0 0 1.2rem; max-width: 65ch; border-radius: 0 6px 6px 0; }
+.callout p { margin: 0; }
+details { background: var(--sheet); border-radius: 6px; padding: 0 16px; margin: 0 0 1.2rem; }
+details > summary { cursor: pointer; padding: 10px 0; }
+details[open] > summary { margin-bottom: .4rem; }
+details > :last-child { margin-bottom: 1rem; }
+.swatch { display: inline-block; width: .7em; height: .7em; margin-right: .4em; vertical-align: .02em; }
+nav.contents ol { columns: 2 14rem; column-gap: 2rem; padding-left: 1.3rem; }
+.figs { display: flex; flex-wrap: wrap; gap: 20px; margin: .4rem 0 1.6rem; }
+figure { margin: 0; flex: 0 1 auto; }
+figure img { display: block; max-width: 100%; height: auto; }
+figure.shot img { width: 300px; image-rendering: pixelated; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule); }
+figure.wide { flex-basis: 100%; }
+figure.wide img { width: 100%; }
+figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; max-width: 300px; }
+figure.wide figcaption { max-width: none; }
+nav.contents li { break-inside: avoid; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="page">
+<main id="content" tabindex="-1">
+<a class="home" href="../">DCO-8</a>
+<h1>DCO-8: the manual</h1>
+<h2 id="the-panel">The panel</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table: The panel (Control, What it does)"><table><thead><tr><th>Control</th><th>What it does</th></tr></thead><tbody><tr><td>PRESETS</td><td>the next sound: A1 .. F8 are DCO-8's, G1 .. P8 yours</td></tr><tr><td>ALGORITHM</td><td>the next bank</td></tr><tr><td>SELECT</td><td>the next page</td></tr><tr><td>KNOB 1 .. 4</td><td>the four rows on the screen; a fast turn goes further</td></tr><tr><td>HOME</td><td>PLAY, PERFORMANCE, PLAYING</td></tr><tr><td>EDIT</td><td>DCO 1, DCO 2, SOURCE, VCF, VCF MOD, VCA</td></tr><tr><td>ENV, LFO, FX</td><td>the envelopes, the LFO and where it goes, ensemble, delay and space</td></tr><tr><td>SEL</td><td>KEYS, CHORD MEMORY, TOUCH; in split or dual: the knobs to the upper or the lower tone</td></tr><tr><td>ARP, SEQ, GLO</td><td>arpeggio, sequencer, setup</td></tr><tr><td>SAVE</td><td>keep the tone in a slot of yours (on SEQ and GLO: the memories and settings)</td></tr><tr><td>OCT- and OCT+ together</td><td>all notes off</td></tr></tbody></table></div>
+<p>A second press of a button is its next page. The eight bars at the bottom are the voices: red the upper tone's, amber the lower's.</p>
+<div class="figs"><figure class="shot"><img src="img/home.png" alt="HOME: the sound&#x27;s number, its wave and four knobs" loading="lazy"><figcaption>HOME</figcaption></figure><figure class="shot"><img src="img/vcf.png" alt="EDIT, VCF: the filter&#x27;s curve, and behind it where its envelope has it now" loading="lazy"><figcaption>EDIT, VCF</figcaption></figure></div>
+<h2 id="split-and-dual">Split and dual</h2>
+<p>HOME twice, KEYBOARD: SPLIT gives the keys below SPLIT POINT to the lower tone, DUAL gives every key both. Each has its own sound: press SEL, then turn PRESETS. SPLIT ASSIGN says how many voices each has. SPREAD (HOME, third page) moves them apart: at 99 the lower is left and the upper right, as on the original's two outputs.</p>
+<div class="figs"><figure class="shot"><img src="img/split.png" alt="A split: the lower tone amber, the upper red" loading="lazy"><figcaption>HOME, PERFORMANCE</figcaption></figure></div>
+<h2 id="keys">Keys</h2>
+<p>POLY-8 gives a key one voice, POLY-4 two, MONO all of them; VOICES APART detunes them. CHORD MEMORY plays up to three more notes with every key. HOLD keeps a chord until you play the next.</p>
+<h2 id="the-sequencer">The sequencer</h2>
+<ol><li>SEQ, choose a MEMORY, press REC, play. It starts with your first key.</li><li>REC again: the take becomes whole bars and plays round. PLAY stops it.</li><li>REC while it plays: what you add goes on top.</li></ol>
+<div class="figs"><figure class="shot"><img src="img/seq.png" alt="The sequencer: a bar of ten notes" loading="lazy"><figcaption>SEQ</figcaption></figure></div>
+<ul><li>STRAIGHTEN moves the notes to the grid as they play; AS PLAYED brings them back.</li><li>CLICK counts a bar in and ticks while you record. BEATS A BAR can change while the memory is empty.</li><li>KEYS: TRANSPOSE moves the memory to the key you press, START IT plays it for as long as you hold one. In a split only the lower keys do that, and the upper ones play.</li><li>LINK goes on to the next memory that is not empty.</li><li>ERASE MEMORY and INIT THE TONE want a second turn.</li></ul>
+<p>Memories and settings keep themselves three seconds after the last note. Tones only when you press SAVE.</p>
+<h2 id="midi-usb">MIDI (USB)</h2>
+<p>Notes, velocity, pressure, pitch bend, mod wheel (LFO to pitch), pedal (64). CC 70 pulse width, 71 resonance, 72 release, 73 attack, 74 cutoff, 75 envelope amount, 91 space, 93 ensemble, 94 delay. DCO-8 follows a MIDI clock with start and stop.</p>
+</main>
+</div>
+</body>
+</html>
