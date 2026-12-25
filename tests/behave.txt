@@ -1,0 +1,231 @@
+# app/build/host/dco-8_host tests/behave.txt OUT: what the instrument does, checked (exit 1 on a mismatch)
+wait 2300
+expect playing 0
+expect page 0
+expect prog 0
+# --- a key sounds, goes out over MIDI, and stops
+key 5 down 100
+wait 60
+expect voices 1
+expect_out USB 90 3A 64
+key 5 up
+wait 9000
+expect voices 0
+# --- OCT- + OCT+ silences held notes and moves nothing
+midi 90 40 64
+midi 90 43 64
+wait 50
+expect voices 2
+press OCT-
+press OCT+
+wait 200
+release OCT-
+release OCT+
+wait 60
+expect voices 0
+expect octave 0
+# --- the pedal holds what is let go, and lets go of it
+turn PRESET 34
+wait 300
+expect prog 34
+midi 90 40 64
+midi B0 40 7F
+midi 80 40 00
+wait 1500
+expect voices 1
+midi B0 40 00
+wait 1200
+expect voices 0
+# --- the same key again under the pedal is one voice more at the most
+midi B0 40 7F
+midi 90 40 64
+midi 80 40 00
+midi 90 40 64
+midi 80 40 00
+wait 900
+expect voices 1
+midi B0 7B 00
+midi B0 40 00
+wait 1200
+expect voices 0
+# --- dual: both tones, SEL turns the knobs to the lower
+tap HOME
+expect page 1
+turn K1 2 300
+expect g0 2
+midi 90 40 64
+wait 50
+expect voices 2
+midi 80 40 00
+wait 9000
+expect voices 0
+tap SEL
+wait 50
+expect tone 1
+turn PRESET 1
+wait 200
+expect lower 2
+expect prog 34
+# --- split at F4 (65): one each side
+turn K1 -1
+wait 100
+expect g0 1
+turn K1 -1
+wait 100
+expect g0 0
+expect tone 0
+# --- hold keeps a chord until the next one
+tap HOME
+expect page 2
+turn K1 1
+wait 50
+expect g4 1
+key 3 down 100
+key 7 down 100
+wait 60
+key 3 up
+key 7 up
+wait 1500
+expect voices 2
+key 5 down 100
+wait 1500
+expect voices 1
+key 5 up
+wait 800
+expect voices 1
+turn K1 -1
+wait 1500
+expect voices 0
+# --- the sequencer: REC waits for the first key; the take is whole bars; it plays; another take goes over it
+tap SEQ
+expect page 20
+tap PLAY
+wait 50
+expect playing 0
+tap REC
+wait 60
+expect rec 1
+expect playing 0
+key 0 down 90
+wait 20
+expect rec 3
+expect playing 1
+wait 200
+key 0 up
+wait 800
+key 4 down 90
+wait 200
+key 4 up
+wait 850
+tap REC
+wait 30
+expect rec 0
+expect playing 1
+expect notes 2
+expect note0 53
+expect note1 57
+expect at0 0
+expect len 384
+wait 700
+key 9 down 90
+wait 60
+key 9 up
+expect notes 2
+tap REC
+wait 40
+expect rec 3
+key 9 down 90
+wait 60
+key 9 up
+wait 40
+expect notes 3
+tap REC
+tap PLAY
+wait 40
+expect playing 0
+expect rec 0
+# --- it keeps itself
+wait 9000
+expect dirty 0
+# --- KEYS: START IT: the memory plays while a key is down, moved to it
+tap SEQ
+expect page 21
+turn K3 2 300
+wait 50
+expect g12 2
+out
+key 7 down 100
+wait 200
+expect playing 1
+expect voices 1
+key 7 up
+wait 60
+expect playing 0
+turn K3 -2 300
+# --- erase asks twice
+tap SEQ
+expect page 22
+turn K1 1
+wait 600
+expect notes 3
+turn K1 1
+wait 60
+expect notes 0
+expect len 0
+# --- a clock from outside leads: 24 a beat at 125 bpm
+midi FA
+midi F8
+wait 20
+midi F8
+wait 20
+midi F8
+wait 20
+midi F8
+wait 20
+midi F8
+wait 20
+midi F8
+wait 20
+midi F8
+wait 20
+expect ext 1
+midi FC
+wait 900
+expect ext 0
+# --- the arpeggio, one voice at a time
+tap ARP
+expect page 18
+turn K1 1
+wait 60
+expect g7 1
+key 0 down 100
+key 4 down 100
+key 7 down 100
+wait 40
+expect voices 1
+key 0 up
+key 4 up
+key 7 up
+turn K1 -1
+wait 1500
+expect voices 0
+# --- a tone saved and found again
+tap HOME
+turn K1 5 20
+tap SAVE
+wait 50
+expect save 1
+turn K3 1
+tap SAVE
+wait 300
+expect save 0
+expect prog 48
+# --- INIT asks twice
+tap GLO
+turn K4 1
+wait 600
+turn K4 1
+wait 60
+expect p0 1
+expect p1 0
+expect p12 99

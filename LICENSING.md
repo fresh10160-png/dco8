@@ -1,13 +1,17 @@
 # Licences
 
-What DCO-8's firmware (`firmware/*.fwsc`) is built on:
+DCO-8 is MPL-2.0 (`LICENSE`): everything in `app/`, `docs/` and `tests/`.
+
+It is built on:
 
 - [fm1-base](https://github.com/charlesvestal/fm1-base) by Charles Vestal and [felucca-bsp](https://github.com/hugelton/felucca-bsp) by Leo Kuroshita:
-  MPL-2.0. Their source is at those addresses, the licence at <https://mozilla.org/MPL/2.0/>.
+  MPL-2.0, in `base/`.
 - [m-bootloader](https://github.com/jvitkauskas/m-bootloader): `firmware/m-bootloader-LICENSE.txt`.
-- The analog models follow [OpenAM-SX240](https://github.com/alanmarcero/OpenAM-SX240) by Alan Marcero, MIT, below.
+- [OpenAM-SX240](https://github.com/alanmarcero/OpenAM-SX240) by Alan Marcero, MIT, below: the laws of the SX-240's circuits in
+  `app/dsp/engine.c` (clock dividers, switched-resistor envelopes, SSM 2044 currents, the ensemble's lines and their clocks) follow it.
 
-**The source of DCO-8's own part is not in this repository yet.** It is being looked for; until it is here, no licence is given for that part.
+The 48 sounds are DCO-8's own. `firmware/dco8-0.2.fwsc` is an earlier DCO-8, whose source is lost; from 0.3 on it was
+written again from nothing.
 
 Kawai, SX-240, M-VAVE and FM-1 are names of their owners. DCO-8 is not affiliated with any of them.
 

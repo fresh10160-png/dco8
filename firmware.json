@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "dco-8",
+  "name": "DCO-8",
+  "author": "Juso",
+  "license": "MPL-2.0",
+  "tagline": "an eight-voice DCO synth after the Kawai SX-240",
+  "description": "One synth: eight voices of two DCOs each, after the Kawai SX-240 (1984): its clock-divided oscillators, SSM 2044 type filters, BRASS modulator, triple ensemble, split and dual, and an eight-memory sequencer.",
+  "tags": ["synth"],
+  "install": "https://fresh10160-png.github.io/dco8/install/",
+  "site": "https://fresh10160-png.github.io/dco8/",
+  "source": "https://github.com/fresh10160-png/dco8",
+  "screenshot": "docs/img/home.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader", "backup"]
+  },
+  "credits": "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. The analog models follow OpenAM-SX240 by Alan Marcero (MIT). Not affiliated with Kawai or M-VAVE."
+}
