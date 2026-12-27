@@ -11,7 +11,8 @@ An eight-voice synth for the M-VAVE FM-1, after the Kawai SX-240 of 1984.
 **[Install](https://fresh10160-png.github.io/dco8/install/)** from Chrome or Edge, Android included, with the FM-1 on USB ·
 **[Listen](https://fresh10160-png.github.io/dco8/demo.mp3)** ·
 **[Try it in the browser](https://fresh10160-png.github.io/dco8/emu/)** ·
-**[Manual](https://fresh10160-png.github.io/dco8/manual/)**
+**[Manual](https://fresh10160-png.github.io/dco8/manual/)** ·
+**[All of the playground](https://ungiftedkids.github.io/)**
 
 - **Two DCOs a voice.** Saw, pulse, moving pulse, sub; a second one with coarse and fine tuning; BRASS lets the first
   through only while the second is up. Every pitch is a whole count of one 3.99 MHz crystal.

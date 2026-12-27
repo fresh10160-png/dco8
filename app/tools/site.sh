@@ -18,3 +18,4 @@ note = ('<p class="backup"><strong>This is a test version.</strong> It runs in a
         'Sounds and sequences kept in DCO-8 0.1 or 0.2 are not carried over. Tell us what goes wrong: <a href="https://github.com/fresh10160-png/dco8/issues">issues</a>.</p>')
 open(p, "w", encoding="utf-8").write(s.replace(h, h + "\n  " + note, 1))
 P
+"${PYTHON:-python3}" app/tools/site_texts.py "$O"
