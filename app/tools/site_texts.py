@@ -3,7 +3,7 @@
 """The site in the firmware's own colours, over what fm1-base's make_site.py built: the front page (app/site/index.html), the
 installer (the base's script as it is, around app/site/install.html), the manual with its chapters at its top, and the
 emulator and the backup with a way home. app/tools/site_texts.py VERSION OUT_DIR"""
-import html, re, shutil, sys, tomllib
+import base64, html, re, shutil, sys, tomllib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; HERE = ROOT / "app/site"; version, out = sys.argv[1], Path(sys.argv[2])
 C = tomllib.loads((ROOT / "app/fm1.toml").read_text(encoding="utf-8")); NAME, REPO = C["name"], C["repo"].rstrip("/")
@@ -68,3 +68,13 @@ p = out / "backup/index.html"; s = p.read_text(encoding="utf-8")
 s = once(once(s, "</style>", dark + "button, label.pick { border-radius: 7px; padding: .7em 1.3em; } .card { border-radius: 8px; }\n</style>"), "</title>\n", "</title>\n" + ICON)
 s = once(s, f"<h1>Back up {NAME}</h1>", f'<p><a href="../">{NAME}</a></p>\n<h1>Back up {NAME}</h1>')
 p.write_text(s, encoding="utf-8")
+# the fonts inside the pages, and nothing drawn before they are ready: no other font shows first
+def fonts(narrow):
+    face = lambda family, weight, f: f'@font-face {{ font-family: {family}; font-weight: {weight}; font-display: block; src: url(data:font/woff2;base64,{base64.b64encode((out / "fonts" / (f + ".woff2")).read_bytes()).decode()}) format("woff2"); }}\n'
+    return ("<style>\n" + face("Barlow", 400, "Barlow-400") + face("Barlow", 600, "Barlow-600") + face(narrow, 600, "BarlowSemiCondensed-600") + face(narrow, 700, "BarlowSemiCondensed-700") + ".wait body { visibility: hidden; }\n</style>\n"
+            '<script>(d => { const c = d.documentElement.classList, go = () => c.remove("wait"); c.add("wait"); setTimeout(go, 1000); Promise.all([...d.fonts].map(f => f.load())).then(go, go); })(document);</script>\n')
+for page, narrow in (("index.html", "BarlowSC"), ("install/index.html", "BarlowSC"), ("emu/index.html", "'Barlow Semi Condensed'"), ("backup/index.html", "'Barlow Semi Condensed'")):
+    p = out / page
+    if not p.exists(): continue
+    s = p.read_text(encoding="utf-8").replace('<link rel="stylesheet" href="../fonts/fonts.css">\n', ""); assert "<style>" in s, page
+    p.write_text(s.replace("<style>", fonts(narrow) + "<style>", 1), encoding="utf-8")

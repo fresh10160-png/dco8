@@ -1,8 +1,4 @@
 /* DCO-8's pages, in the colours of its own screen, on the skeleton the playground's other firmwares have. SPDX-License-Identifier: MPL-2.0 */
-@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(FONTS/Barlow-400.woff2) format("woff2"); }
-@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(FONTS/Barlow-600.woff2) format("woff2"); }
-@font-face { font-family: BarlowSC; font-weight: 600; font-display: swap; src: url(FONTS/BarlowSemiCondensed-600.woff2) format("woff2"); }
-@font-face { font-family: BarlowSC; font-weight: 700; font-display: swap; src: url(FONTS/BarlowSemiCondensed-700.woff2) format("woff2"); }
 :root { --ground: #0b0808; --hi: #2a100d; --glass: #000; --edge: #5a201a; --cap: linear-gradient(#3b2b29, #211817 55%, #171010); --print: #fdf5f3; --soft: #cdbdb9; --hot: #ff5a45; --ink: #160504; color-scheme: dark; }
 * { box-sizing: border-box; }
 html { background: var(--ground); }
