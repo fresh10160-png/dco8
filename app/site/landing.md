@@ -14,7 +14,7 @@ This is version {{VERSION}}. You install it at your own risk, and the installer 
 - [Install](install/) it from Chrome or Edge, Android included, with the FM-1 connected by USB. Sounds and sequences kept in DCO-8 0.1 or 0.2 are not carried over.
 - The [Manual](manual/) explains the pages, split and dual, and the sequencer.
 - [Back up or restore](backup/) your sounds, the sequencer's memories and the settings.
-- [Download {{PKG}}](firmware/{{PKG}}).
+- [Download {{PKG}}](https://github.com/fresh10160-png/dco8/releases/download/v{{VERSION}}/{{PKG}}).
 - The [Source](https://github.com/fresh10160-png/dco8) is under MPL-2.0, built on fm1-base and felucca-bsp. Its analog models follow OpenAM-SX240.
   [How close it is to an SX-240](https://github.com/fresh10160-png/dco8/blob/main/docs/ACCURACY.md) lists what is measured and what is different.
 
