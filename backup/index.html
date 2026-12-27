@@ -25,6 +25,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Backup · DCO-8</title>
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2a100d">
 <meta name="description" content="Save what an FM-1 running DCO-8 keeps to a file, and load them back later. It works in Chrome or Edge.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -72,10 +74,13 @@ ul.ports li { display: flex; gap: .6rem; align-items: center; margin: 0 0 .4rem;
 .ask p { color: var(--ink); }
 kbd { font: 600 .9em "Barlow Semi Condensed", "Barlow", sans-serif; border: 1px solid var(--rule); border-bottom-width: 2px;
       border-radius: 4px; padding: 0 .3em; background: var(--ground); }
+:root, :root:not([data-theme="light"]) { --ground: #170d0c; --ink: #fdf5f3; --muted: #cdbdb9; --rule: #5a201a; --accent: #ff5a45; --accent-ink: #ff8a78; --on-accent: #160504; --teal: #ff5a45; --card: #000000; --bad: #ffb0a2; --focus: #fdf5f3; color-scheme: dark; }
+button, label.pick { border-radius: 7px; padding: .7em 1.3em; } .card { border-radius: 8px; }
 </style>
 </head>
 <body>
 <main>
+<p><a href="../">DCO-8</a></p>
 <h1>Back up DCO-8</h1>
 <p class="lede">Save what DCO-8 keeps to a file on this computer, and load them back later. Connect the FM-1 with a USB
 cable. This page works in Chrome or Edge, and there is nothing to install.</p>

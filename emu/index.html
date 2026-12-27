@@ -6,6 +6,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DCO-8 in the browser</title>
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2a100d">
 <meta name="description" content="DCO-8 for the M-VAVE FM-1, in the browser: the same code the FM-1 runs.">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
@@ -74,11 +76,15 @@ a { color: var(--accent); }
 .help p, .help ul { margin: 0; max-width: 60ch; }
 .help ul { padding-left: 1.1rem; }
 kbd { font: 600 .85em ui-monospace, Menlo, monospace; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 0 .3em; color: var(--ink); }
+:root, :root:not([data-theme="light"]) { --ground: #170d0c; --ink: #fdf5f3; --muted: #cdbdb9; --rule: #5a201a; --accent: #ff5a45; --accent-ink: #ff8a78; --on-accent: #160504; --teal: #ff5a45; --card: #000000; --bad: #ffb0a2; --focus: #fdf5f3; color-scheme: dark; }
+header p { flex-basis: 100%; }
 </style>
 </head>
 <body>
 <header>
-  <h1>DCO-8</h1>
+  <p><a href="../">DCO-8</a></p>
+  <h1>DCO-8, in the browser</h1>
+  <p>The same code the FM-1 runs, with sound.</p>
 </header>
 <main>
 <h2 class="sr">The FM-1</h2>

@@ -1,136 +1,155 @@
 <!doctype html>
-<!-- SPDX-License-Identifier: MPL-2.0
-     Copyright (C) 2026 Charles Vestal
-     Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
-     A firmware's installer page: Felucca's (by way of X0X and FoMni-1), English first. tools/make_site.py fills in
-     the firmware's name, source and credits ({{...}}) and inlines fm1pkg.js, fm1ota.js and the package's metadata. -->
+<!-- SPDX-License-Identifier: MPL-2.0. The script: Copyright (C) 2026 Charles Vestal, Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments (fm1-base, web/installer.html) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install · DCO-8</title>
+<title>Install DCO-8</title>
 <meta name="description" content="Put DCO-8 on an M-VAVE FM-1 over USB, from Chrome or Edge.">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2a100d">
 <style>
-  /* light: the coral and the dim brown darkened just enough for 4.5:1 on the cream (and white on the coral) */
-  :root { --bg: #faf4e8; --fg: #48392f; --dim: #6e5c4b; --accent: #b84a1e; --on-accent: #fff; --bad: #a3271b; --focus: #1f6fd1; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --accent: #f28a5a; --on-accent: #2a140a; --bad: #ff8a73; --focus: #79adff; }
-  }
-  :root[data-theme="dark"] { --bg: #1c1814; --fg: #f2e8d8; --dim: #b3a28e; --accent: #f28a5a; --on-accent: #2a140a; --bad: #ff8a73; --focus: #79adff; }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 520px; margin: 0 auto; padding: 48px 16px 0; }
-  footer { max-width: 520px; margin: 0 auto; padding: 24px 16px 48px; }
-  h1 { font-size: 24px; font-weight: 600; margin: 0 0 24px; }
-  .lang { float: right; font-size: 13px; color: var(--dim); cursor: pointer; text-decoration: underline; background: none; padding: 4px 0; }
-  p { margin: 0 0 16px; }
-  button { font: inherit; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 8px 22px; cursor: pointer; }
-  button:disabled { opacity: .45; cursor: default; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  a { color: inherit; }
-  #alert { color: var(--bad); font-weight: 600; margin: 0; }
-  #alert:empty { display: none; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  #status { margin-top: 16px; min-height: 1.6em; }
-  .small { color: var(--dim); font-size: 13px; }
-  progress { width: 100%; height: 8px; margin-top: 16px; accent-color: var(--accent); }
-  pre { color: var(--dim); font-size: 12px; white-space: pre-wrap; margin-top: 16px; }
-  /* the log: its own scrolling box (an install is a few thousand lines), hidden until it has some */
-  #log { max-height: 15em; overflow-y: auto; overscroll-behavior: contain; padding: 8px 10px; border-radius: 6px;
-         border: 1px solid color-mix(in srgb, var(--dim) 35%, transparent); }
-  #log:empty { display: none; }
-  #portlist { list-style: none; padding: 0; }
-  #portlist li { display: flex; gap: 10px; align-items: center; margin: 0 0 6px; }
-  h2 { font-size: 18px; font-weight: 600; margin: 40px 0 12px; }
-  ol { margin: 0 0 16px; padding-left: 20px; }
-  textarea { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, Menlo, monospace; color: var(--fg);
-             background: transparent; border: 1px solid var(--dim); border-radius: 6px; padding: 8px; }
-  input[type=file] { font: inherit; font-size: 13px; color: var(--fg); max-width: 100%; }
-  .opt { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 8px; }
-  .opt input { margin-top: 6px; accent-color: var(--accent); }
-  .backup { border: 2px solid var(--accent); border-radius: 10px; padding: 12px 14px; margin: 0 0 16px; }
-  .backup strong { color: var(--accent); }
-  dialog { max-width: 440px; border: 0; border-radius: 12px; padding: 24px; background: var(--bg); color: var(--fg);
-           box-shadow: 0 8px 40px rgba(0, 0, 0, .35); }
-  dialog::backdrop { background: rgba(0, 0, 0, .45); }
-  dialog h2 { margin: 0 0 12px; }
-  dialog .row { display: flex; gap: 12px; justify-content: flex-end; margin: 24px 0 0; }
-  button.plain { background: none; color: var(--fg); border: 1px solid var(--dim); }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* DCO-8's pages, in the colours of its own screen, on the skeleton the playground's other firmwares have. SPDX-License-Identifier: MPL-2.0 */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(../fonts/Barlow-400.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(../fonts/Barlow-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 600; font-display: swap; src: url(../fonts/BarlowSemiCondensed-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 700; font-display: swap; src: url(../fonts/BarlowSemiCondensed-700.woff2) format("woff2"); }
+:root { --ground: #0b0808; --hi: #2a100d; --glass: #000; --edge: #5a201a; --cap: linear-gradient(#3b2b29, #211817 55%, #171010); --print: #fdf5f3; --soft: #cdbdb9; --hot: #ff5a45; --ink: #160504; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body { margin: 0; color: var(--print); font: 17px/1.55 Barlow, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; background: linear-gradient(var(--hi), var(--ground) 46rem); }
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3, .key, .tag, .name, button { font-family: BarlowSC, "Arial Narrow", Arial, sans-serif; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; max-width: 60ch; }
+a { color: inherit; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--print); outline-offset: 3px; border-radius: 4px; }
+.small { font-size: 15px; color: var(--soft); }
+.sec { border-top: 2px solid var(--hot); padding: 0 0 26px; margin: 0; }
+.tag { display: inline-block; background: var(--hot); color: var(--ink); font-weight: 700; font-size: 20px; padding: 3px 14px 4px; margin: 0 0 18px; }
+.num { color: var(--hot); margin-right: 6px; } .tag .num { color: inherit; margin-right: 9px; }
+header .wrap { padding-top: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 18px; }
+.top b { font: 700 18px/1.2 BarlowSC, Arial, sans-serif; letter-spacing: .04em; }
+/* the window: what this synth draws on its own screen, and its name and version beside it */
+.front { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.win { background: var(--glass); border-radius: 9px; box-shadow: 0 0 0 3px var(--edge), inset 0 3px 12px #000; padding: 10px; }
+.win canvas { display: block; width: 100%; aspect-ratio: 16 / 7; }
+.name { font-weight: 700; font-size: clamp(34px, 6vw, 62px); line-height: 1.02; } .name small { display: block; font-size: 24px; margin-top: .4em; } .name small i { font-style: normal; color: var(--hot); margin-right: .38em; }
+h1 { font-size: clamp(33px, 7.4vw, 58px); font-weight: 700; margin: 26px 0 10px; max-width: 20ch; }
+.lede { font-size: 20px; max-width: 46ch; margin: 0 0 24px; }
+.test { border: 2px solid currentColor; border-radius: 6px; padding: 12px 16px; margin: 0 0 24px; max-width: 60ch; }
+.keys { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 34px; }
+.key, button { border: 0; cursor: pointer; font-weight: 700; font-size: 19px; line-height: 1.2; display: inline-block; min-height: 58px; padding: 17px 24px; border-radius: 7px; text-decoration: none; color: var(--print); background: var(--cap); box-shadow: 0 0 0 2px var(--edge), inset 0 1px 0 rgba(255, 255, 255, .18), 0 5px 7px 1px rgba(0, 0, 0, .38); }
+.key.on, .key:hover, button:hover:not(:disabled) { background: var(--hot); color: var(--ink); } .key:active, button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: default; }
+.steps { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.steps h3, .two h3 { font-size: 22px; margin: 0 0 6px; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 22px; } .shots img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 3px var(--edge); image-rendering: pixelated; }
+.two { display: grid; gap: 8px 34px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } .two p { margin-bottom: 1.1em; }
+dl { margin: 0; display: grid; gap: 12px 24px; grid-template-columns: max-content 1fr; } dt { font-weight: 600; } dd { margin: 0; max-width: 60ch; }
+.boxes { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } .boxes a { display: block; text-decoration: none; background: var(--glass); border-radius: 8px; padding: 16px 18px; box-shadow: 0 0 0 2px var(--hot); } .boxes b { font: 700 27px/1.1 BarlowSC, Arial, sans-serif; display: block; }
+footer { border-top: 2px solid var(--hot); padding: 18px 0 40px; } nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; font-weight: 600; } nav a { padding: 6px 0; }
+@media (max-width: 36rem) { .front { grid-template-columns: 1fr; gap: 16px; } .name { display: flex; align-items: baseline; justify-content: space-between; } .name small { margin: 0; font-size: 20px; } dl { display: block; } dd { margin: 0 0 14px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* the installer and the backup, on the same front */
+header .wrap { padding-bottom: 8px; }
+.top button { min-height: 0; padding: 6px 0; font: 400 18px/1.4 Barlow, "Hiragino Sans", "Noto Sans JP", sans-serif; background: none; box-shadow: none; text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; } .top button:hover:not(:disabled) { background: none; color: var(--print); }
+h1 { margin-top: 0; font-size: 40px; max-width: none; } .front { margin: 0 0 30px; }
+h3 { font-size: 20px; margin: 20px 0 6px; }
+ol { margin: 0 0 1.2em; padding-left: 1.3em; } li { margin: 0 0 .4em; max-width: 60ch; } li::marker { color: var(--hot); font-weight: 600; }
+.go { margin: 0 0 16px; } .go button, .go .key { min-width: 14rem; font-size: 23px; min-height: 64px; text-align: center; } .go .key { padding-top: 19px; }
+#go:not(:disabled) { background: var(--hot); color: var(--ink); }
+progress { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#status { margin: 10px 0 0; min-height: 1.6em; font-weight: 600; }
+#alert { font-weight: 600; margin: 0; border-left: 4px solid var(--hot); padding-left: 12px; } #alert:empty { display: none; }
+#log { max-height: 11em; overflow-y: auto; overscroll-behavior: contain; font-size: 12px; white-space: pre-wrap; color: var(--soft); background: var(--glass); border-radius: 8px; box-shadow: 0 0 0 2px var(--edge); padding: 10px 12px; margin: 14px 0 0; } #log:empty { display: none; }
+#portlist { list-style: none; padding: 0; } #portlist li { display: flex; gap: 14px; align-items: center; } #portlist button { min-height: 44px; padding: 10px 16px; font-size: 16px; }
+details { margin-top: 14px; } summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+.more { background: var(--glass); border-radius: 8px; box-shadow: 0 0 0 2px var(--edge); padding: 4px 16px; margin: 0 0 16px; } .more > :last-child { margin-bottom: 14px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; } .opt input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--hot); }
+textarea { width: 100%; font: 12px/1.4 ui-monospace, Menlo, monospace; border: 0; border-radius: 8px; box-shadow: 0 0 0 2px var(--edge); padding: 10px; background: var(--ground); color: var(--print); }
+input[type=file] { font: inherit; font-size: 15px; max-width: 100%; padding: 8px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dialog { max-width: 30rem; width: calc(100% - 32px); border: 0; border-radius: 10px; padding: 22px; background: var(--hi); color: var(--print); box-shadow: 0 0 0 3px var(--hot), 0 14px 60px rgba(0, 0, 0, .7); }
+dialog::backdrop { background: rgba(0, 0, 0, .75); } dialog h2 { margin: 0 0 12px; font-size: 26px; } .actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: flex-end; margin-top: 22px; }
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<main>
-  <button type="button" class="lang" id="lang" lang="ja">日本語</button>
-  <h1>Install DCO-8</h1>
-  <p class="backup"><strong>This is a test version.</strong> It runs in a simulator and on an emulated FM-1. Nobody has tried it on a real one yet. Sounds and sequences kept in DCO-8 0.1 or 0.2 are not carried over. Tell us what goes wrong: <a href="https://github.com/fresh10160-png/dco8/issues">issues</a>.</p>
-  <p data-t="intro">Connect the FM-1 by USB, then press Install. It works in Chrome or Edge; the browser asks once to allow MIDI: allow it.</p>
-  <p data-t="warn">Do not unplug the USB cable while writing.</p>
-  <p class="small" data-t="direct"></p>
-  <p class="small"><span data-t="brick"></span>
-    <a href="https://github.com/hugelton/felucca-bsp/tree/main/tools" data-t="bricklink">recovering an FM-1 that won't start</a></p>
-  <p class="small" data-t="back"></p>
-  <p class="small"><a href="https://www.m-vave.com/download" target="_blank" rel="noopener">www.m-vave.com/download<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
-  <div id="mbootopt" hidden>
-    <p class="opt"><input type="checkbox" id="mboot"><label for="mboot" data-t="mboot"></label></p>
-    <p class="small"><span data-t="mbootwhy"></span>
-      <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">github.com/jvitkauskas/m-bootloader<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
+<header><div class="wrap">
+  <div class="top"><a href="../"><b>DCO-8</b></a><button type="button" id="lang" lang="ja">日本語</button></div>
+  <h1 data-t="title">Install DCO-8</h1>
+  <p class="test" id="test"><b>This is a test version.</b> It runs in a simulator and on an emulated FM-1. Nobody has tried it on a real one yet. Sounds and sequences kept in DCO-8 0.1 or 0.2 are not carried over. The last one before the test versions: <a href="../firmware/dco8-0.2.fwsc">firmware 0.2</a>. Tell us what goes wrong: <a href="https://github.com/fresh10160-png/dco8/issues">issues</a>.</p>
+  <div class="front" aria-hidden="true">
+    <div class="win"><canvas id="win" width="1200" height="525"></canvas></div>
+    <div class="name"><span>DCO-8</span><small><i id="word">VERSION</i><span id="count">0.3.0</span></small></div>
   </div>
-  <p class="backup"><strong data-t="bakh">Back up first.</strong> <span data-t="confirmbak"></span>
-    <a class="baklink" href="../backup/" target="_blank" rel="noopener"><span data-t="backuplink"></span><span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
-  <p><button type="button" id="go" disabled data-t="install">Install</button></p>
-  <label class="sr" for="bar" data-t="progress">Progress</label>
-  <progress id="bar" max="100" value="0"></progress>
-  <p id="status" role="status"></p>
-  <p id="alert" role="alert"></p>
-  <pre id="log"></pre>
-  <div id="portpick" hidden>
-    <h2 data-t="pickh">Is the FM-1 under another name?</h2>
-    <p class="small" data-t="pickwhy"></p>
-    <ul id="portlist" class="small"></ul>
-    <p id="pickstatus" role="status"></p>
-  </div>
-  <h2 data-t="stockh">Back to the stock firmware</h2>
-  <p class="small" data-t="stockwhy"></p>
-  <ol class="small">
-    <li><span data-t="stock1"></span> <a id="stocklink" href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc">FM-1.fwsc</a></li>
-    <li><label for="stockfile" data-t="stock2">Choose the file you downloaded:</label><br><input type="file" id="stockfile" accept=".fwsc"></li>
-    <li data-t="stock3"></li>
-  </ol>
-  <p><button type="button" id="stockgo" disabled data-t="stockinstall">Install the stock firmware</button></p>
-  <h2 data-t="reporth">Report a problem</h2>
-  <p class="small" data-t="reportwhy"></p>
-  <p><button type="button" id="reportgo" data-t="reportread">Read the crash report</button>
-    <button type="button" id="reportcopy" hidden data-t="reportcopy">Copy</button></p>
-  <p id="reportstatus" role="status"></p>
-  <label class="sr" for="report" data-t="reportlabel">Crash report</label>
-  <textarea id="report" readonly hidden rows="14"></textarea>
-  <p><a href="../" data-t="manual">Back to DCO-8</a></p>
+</div></header>
+<main class="wrap">
+  <section class="sec"><h2 class="tag"><span class="num">1</span><span data-t="s1"></span></h2>
+    <p data-t="s1t"></p>
+    <p class="go"><a class="key baklink" href="../backup/" target="_blank" rel="noopener"><span data-t="backuplink"></span><span class="sr" data-t="newtab"></span></a></p>
+  </section>
+  <section class="sec"><h2 class="tag"><span class="num">2</span><span data-t="s2"></span></h2>
+    <ol>
+      <li data-t="on"></li>
+      <li data-t="cable"></li>
+      <li data-t="press"></li>
+    </ol>
+    <p class="go"><button type="button" id="go" disabled data-t="install">Install</button></p>
+    <label class="sr" for="bar" data-t="progress">Progress</label>
+    <progress id="bar" max="100" value="0"></progress>
+    <p id="status" role="status"></p>
+    <p id="alert" role="alert"></p>
+    <div id="portpick" hidden>
+      <h3 data-t="pickh">Is the FM-1 under another name?</h3>
+      <p class="small" data-t="pickwhy"></p>
+      <ul id="portlist" class="small"></ul>
+      <p id="pickstatus" role="status"></p>
+    </div>
+    <pre id="log" tabindex="0" aria-label="Log"></pre>
+    <details id="mbootopt" hidden><summary data-t="option"></summary>
+      <p class="opt"><input type="checkbox" id="mboot"><label for="mboot" data-t="mboot"></label></p>
+      <p class="small"><span data-t="mbootwhy"></span> <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">github.com/jvitkauskas/m-bootloader</a></p>
+    </details>
+  </section>
+  <section class="sec"><h2 class="tag"><span class="num">3</span><span data-t="s3"></span></h2>
+    <p data-t="s3t"></p>
+    <p class="go"><a class="key" id="manualkey" href="../manual/#first-minutes" data-t="read"></a></p>
+  </section>
+  <details class="more"><summary data-t="stockh">Back to the stock firmware</summary>
+    <p class="small" data-t="stockwhy"></p>
+    <ol class="small">
+      <li><span data-t="stock1"></span> <a id="stocklink" href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc">FM-1.fwsc</a></li>
+      <li><label for="stockfile" data-t="stock2">Choose the file you downloaded:</label><br><input type="file" id="stockfile" accept=".fwsc"></li>
+      <li data-t="stock3"></li>
+    </ol>
+    <p><button type="button" id="stockgo" disabled data-t="stockinstall">Install the stock firmware</button></p>
+    <p class="small"><span data-t="shown"></span> <span data-t="back"></span> <a href="https://www.m-vave.com/download" target="_blank" rel="noopener">www.m-vave.com/download</a></p>
+  </details>
+  <details class="more"><summary data-t="crash"></summary>
+    <p class="small"><span data-t="brick"></span> <a href="https://github.com/hugelton/felucca-bsp/tree/main/tools" data-t="bricklink">recovering an FM-1 that won't start</a></p>
+    <p class="small" data-t="reportwhy"></p>
+    <p><button type="button" id="reportgo" data-t="reportread">Read the crash report</button> <button type="button" id="reportcopy" hidden data-t="reportcopy">Copy</button></p>
+    <p id="reportstatus" role="status"></p>
+    <label class="sr" for="report" data-t="reportlabel">Crash report</label>
+    <textarea id="report" readonly hidden rows="14"></textarea>
+  </details>
 </main>
-<dialog id="appask" aria-labelledby="appaskh">
-  <form method="dialog">
-    <h2 id="appaskh"></h2>
-    <div id="appaskt"></div>
-    <div class="row" id="appaskrow"></div>
-  </form>
-</dialog>
-<dialog id="confirm" aria-labelledby="confirmh">
-  <form method="dialog">
-    <h2 id="confirmh" data-t="confirmh"></h2>
-    <p class="backup"><strong data-t="bakh">Back up first.</strong> <span data-t="confirmbak"></span>
-      <a class="baklink" href="../backup/" target="_blank" rel="noopener"><span data-t="backuplink"></span><span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
-    <p class="opt"><input type="checkbox" id="bakok"><label for="bakok" data-t="bakok"></label></p>
-    <p data-t="confirm1"></p>
-    <p id="confirmboot" data-t="confirmboot"></p>
-    <div class="row"><button type="submit" class="plain" value="cancel" data-t="confirmcancel"></button>
-      <button type="submit" id="confirmgo" value="go" disabled data-t="confirmgo"></button></div>
-  </form>
-</dialog>
-<footer>
-  <p class="small">DCO-8 is built on fm1-base and felucca-bsp, from Felucca by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments<span class="sr" data-t="newtab"> (opens in a new tab)</span></a>. fm1-base is by Charles Vestal. The analog models follow OpenAM-SX240 by Alan Marcero (MIT). Not affiliated with Kawai or M-VAVE.<br>
-    Fonts: Barlow Semi Condensed (SIL OFL 1.1). M-VAVE and FM-1 are trademarks of their respective owners.<br>
-    <span data-t="license"></span> <a href="https://github.com/fresh10160-png/dco8" target="_blank" rel="noopener">github.com/fresh10160-png/dco8<span class="sr" data-t="newtab"> (opens in a new tab)</span></a></p>
-</footer>
+<dialog id="appask" aria-labelledby="appaskh"><form method="dialog"><h2 id="appaskh"></h2><div id="appaskt"></div><div class="actions" id="appaskrow"></div></form></dialog>
+<dialog id="confirm" aria-labelledby="confirmh"><form method="dialog">
+  <h2 id="confirmh" data-t="confirmh"></h2>
+  <p><strong data-t="bakh">Back up first.</strong> <span data-t="confirmbak"></span></p>
+  <p class="opt"><input type="checkbox" id="bakok"><label for="bakok" data-t="bakok"></label></p>
+  <p data-t="confirm1"></p>
+  <p id="confirmboot" data-t="confirmboot"></p>
+  <div class="actions"><button type="submit" value="cancel" data-t="confirmcancel"></button><button type="submit" id="confirmgo" value="go" disabled data-t="confirmgo"></button></div>
+</form></dialog>
+<footer><div class="wrap">
+  <p class="small">DCO-8 is built on fm1-base by Charles Vestal and felucca-bsp, from Felucca by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments</a>. Fonts: Barlow (SIL OFL 1.1). The analog models follow OpenAM-SX240 by Alan Marcero (MIT). Kawai, SX-240, M-VAVE and FM-1 are names of their owners; DCO-8 is not affiliated with any of them.<br>
+  <span data-t="license"></span> <a href="https://github.com/fresh10160-png/dco8">https://github.com/fresh10160-png/dco8</a></p>
+</div></footer>
 <script type="module">
 // SPDX-License-Identifier: MPL-2.0
 // Copyright (C) 2026 Charles Vestal
@@ -950,6 +969,7 @@ class Updater {
 const $ = (id) => document.getElementById(id);
 const TEXT = {
   ja: {
+    title: "DCO-8 のインストール", s1: "バックアップ", s1t: "インストールすると、FM-1 に保存したものが消えることがあります。DCO-8 が入っている場合は、先にここで保存してください。別のファームウェアの場合は、そのファームウェアのバックアップを使ってください。", s2: "ファームウェア", on: "FM-1 の電源を入れます。充電は半分以上あれば、今のファームウェアは何でもかまいません。", cable: "スマートフォンかパソコンに USB でつなぎます。データ通信ができるケーブルを使ってください。", press: "「インストール」を押し、ブラウザが求めたら MIDI を許可します。このページに「完了しました」と出るまで、ケーブルを抜かないでください。", option: "オプション: 復旧メニュー", s3: "演奏", s3t: "DCO-8 は自動で起動します。続きはマニュアル（英語）の First minutes へ。", read: "マニュアルを読む", shown: "進行状況はページの上に表示されます。", crash: "FM-1 が起動しない、またはクラッシュした",
     intro: "FM-1 を USB で接続し、「インストール」を押してください。Chrome か Edge で使えます。ブラウザが MIDI の使用許可を一度求めるので、許可してください。",
     newtab: "（新しいタブで開きます）", progress: "進行状況", pct: " {n}%",
     warn: "書き込み中は USB を抜かないでください。",
@@ -993,7 +1013,7 @@ const TEXT = {
     confirmh: "インストールの前に",
     confirm1: "書き込み中、FM-1 の画面には UPDATING と進み具合が出るか、暗いままになります。このページに「完了しました」と出るまで、USB ケーブルを抜いたり電源を切ったりしないでください。数分かかることがあります。",
     confirmboot: "ファームウェアの後に m-bootloader を書き込みます。FM-1 はその間にもう一度再起動します。",
-    bakh: "先にバックアップを。", confirmbak: "書き込みで DCO-8 に保存したものが消えることがあります。",
+    bakh: "先にバックアップを。", confirmbak: "インストールすると、FM-1 に保存したものが消えることがあります。DCO-8 が入っている場合は、先にここで保存してください。別のファームウェアの場合は、そのファームウェアのバックアップを使ってください。",
     bakok: "バックアップを取った（または残したいものはない）",
     backuplink: "DCO-8 をバックアップする", confirmgo: "書き込む", confirmcancel: "キャンセル",
     bootstart: "m-bootloader を書き込み中", bootwrite: "m-bootloader を書き込み中。FM-1 は自動で再起動します",
@@ -1017,6 +1037,7 @@ const TEXT = {
     resother: "エラーコード ",
   },
   en: {
+    title: "Install DCO-8", s1: "Back up", s1t: "Installing can lose what the FM-1 keeps now. If DCO-8 is on it, save yours here first. If another firmware is, use the backup that one offers.", s2: "Firmware", on: "Switch the FM-1 on, at least half charged, whatever firmware it runs.", cable: "Connect it by USB to this phone or computer, with a cable that carries data.", press: "Press Install and allow MIDI when the browser asks. Leave the cable in until this page says Done.", option: "Option: a recovery menu", s3: "Play", s3t: "DCO-8 starts by itself. The manual goes on from there with the first minutes.", read: "Read the manual", shown: "The progress is shown at the top.", crash: "The FM-1 does not start, or crashed",
     intro: "Connect the FM-1 by USB, then press Install. It works in Chrome or Edge; the browser asks once to allow MIDI: allow it.",
     newtab: " (opens in a new tab)", progress: "Progress", pct: ", {n} percent",
     warn: "Do not unplug the USB cable while writing.",
@@ -1060,7 +1081,7 @@ const TEXT = {
     confirmh: "Before you install",
     confirm1: "While it is written, the FM-1's screen shows UPDATING and a bar, or stays dark. Don't unplug the USB cable or switch the FM-1 off until this page says Done. It can take several minutes.",
     confirmboot: "m-bootloader is written after the firmware: the FM-1 restarts once more for it.",
-    bakh: "Back up first.", confirmbak: "Installing can lose what DCO-8 has saved.",
+    bakh: "Back up first.", confirmbak: "Installing can lose what the FM-1 keeps now. If DCO-8 is on it, save yours here first. If another firmware is, use the backup that one offers.",
     bakok: "I've backed up, or have nothing to keep.",
     backuplink: "Back up DCO-8", confirmgo: "Install", confirmcancel: "Cancel",
     bootstart: "Installing m-bootloader", bootwrite: "Installing m-bootloader: the FM-1 restarts by itself",
@@ -1413,6 +1434,26 @@ $("reportcopy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("report").value); $("reportstatus").textContent = t("reportcopied"); }
   catch (_) { $("report").select(); }
 });
+</script>
+<script>
+/* the drawing in the window, still at a place 0 to 1 (paint) and moving once (run, over D ms; rest is where it stops). SPDX-License-Identifier: MPL-2.0 */
+const c = document.getElementById("win"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* eight ramps off one crystal: apart at first, in tune at the end */
+const O = [-31, 22, -12, 38, -44, 15, 29, -20], Q = [.08, .78, .35, .59, .23, .9, .47, .04];
+const paint = s => { const W = c.width, H = c.height, g = c.getContext("2d"); g.clearRect(0, 0, W, H); g.lineJoin = "round";
+  for (let i = 0; i < 8; i++) { const e = (1 - s) * (1 - i / 9), n = 4.2 + .05 * O[i] * e, ph = Q[i] * e * 2, sx = 1 - .06 * (7 - i), x0 = W * (.98 - .96 * sx), w = W * .96 * sx, y0 = H * (.24 + .098 * i), a = H * .085 * sx; let pv = null; g.beginPath();
+    for (let k = 0; k <= 900; k++) { const p = k / 900 * n + ph, f = p - Math.floor(p), x = x0 + w * k / 900, y = y0 - a * f * (1.1 - .1 * f); if (pv !== null && f < pv) { g.lineTo(x, y0 - a); g.lineTo(x, y0); } k ? g.lineTo(x, y) : g.moveTo(x, y); pv = f; }
+    g.strokeStyle = i === 7 ? "#fff" : `rgb(${120 + 135 * i / 6 | 0},${26 + 84 * i / 6 | 0},${22 + 72 * i / 6 | 0})`; g.lineWidth = (i === 7 ? 3.6 : 1.9) * W / 900; g.stroke(); } };
+const D = 2600, rest = 1, run = u => paint(1 - Math.pow(1 - u, 2.4));
+/* the window at the top follows the install: the drawing moves with the bytes, and the word beside it says where it is */
+(() => {
+  const $ = i => document.getElementById(i), bar = $("bar"), st = $("status"), al = $("alert"), V = $("count").textContent; let was = "";
+  const show = () => {
+    const v = Math.floor(bar.value), bad = !!al.textContent && v > 0, done = !bad && v >= 100, k = bad ? "STOPPED" : done ? "DONE" : v > 0 ? "WRITING" : "VERSION", n = k + v;
+    if (n === was) return; was = n; paint(v / 100); $("word").textContent = k; $("count").textContent = bad ? "" : v > 0 ? v + "%" : V; $("manualkey").classList.toggle("on", done);
+  };
+  show(); setInterval(show, 200);
+})();
 </script>
 </body>
 </html>
