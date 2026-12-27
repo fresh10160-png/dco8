@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCO-8: an eight-voice synth for the M-VAVE FM-1</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta name="description" content="Two oscillators a voice off one crystal, after the Kawai SX-240 of 1984. No phone needed: the FM-1 is the whole instrument. Free and open source.">
+<meta name="theme-color" content="#2a100d">
+<meta property="og:title" content="DCO-8">
+<meta property="og:description" content="An eight-voice synth, all of it in the FM-1.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fresh10160-png.github.io/dco8/">
+<meta property="og:image" content="https://fresh10160-png.github.io/dco8/img/poster.png">
+<style>
+/*THEME*/</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+  <div class="top"><b>DCO-8</b><a href="https://github.com/fresh10160-png/dco8">Source</a></div>
+  <div class="front">
+    <div class="win"><canvas id="win" width="1200" height="525" role="img" aria-label="DCO-8's eight ramps coming into tune, the first one in white"></canvas></div>
+    <div class="name"><span>DCO-8</span><small><i>VERSION</i>{{VERSION}}</small></div>
+  </div>
+  <h1>An eight-voice synth, all of it in the FM-1</h1>
+  <p class="lede">Two oscillators a voice off one crystal, after the Kawai SX-240 of 1984. No phone needed: the FM-1 is the whole instrument.</p>
+  <!--TEST-->
+  <div class="keys"><a class="key on" href="install/">Install</a><a class="key" href="emu/">Try it in the browser</a></div>
+</div></header>
+<main class="wrap">
+  <section class="sec"><h2 class="tag">Put it together</h2>
+    <div class="steps">
+      <div><h3><span class="num">1</span> Firmware</h3><p>Put DCO-8 on the FM-1 from Chrome or Edge, on a phone or on a computer.</p><a class="key" href="install/">Open the installer</a></div>
+      <div><h3><span class="num">2</span> Play</h3><p>Turn PRESETS for a sound, then KNOB 1 and 2, the cutoff and the resonance. From 88 up the filter sings by itself.</p><a class="key" href="manual/">Read the manual</a></div>
+      <div><h3><span class="num">3</span> Keep</h3><p>Save your sounds, the sequencer's memories and the settings to a file, and put them back.</p><a class="key" href="backup/">Open the backup</a></div>
+    </div>
+  </section>
+  <section class="sec"><h2 class="tag">One instrument</h2>
+    <div class="shots"><img src="manual/img/home.png" width="240" height="240" loading="lazy" alt="The sound&#x27;s number, its wave and four knobs"><img src="manual/img/split.png" width="240" height="240" loading="lazy" alt="A split: the lower tone amber, the upper red"><img src="manual/img/seq.png" width="240" height="240" loading="lazy" alt="The sequencer"></div>
+    <div class="two">
+      <div><h3>Two oscillators, one crystal</h3><p>Saw, pulse, moving pulse and sub. Every pitch is a whole count of one 3.99 MHz crystal.</p></div>
+      <div><h3>A filter that sings</h3><p>Four poles that saturate, with an envelope, the keyboard and the LFO on them.</p></div>
+      <div><h3>Two sounds at once</h3><p>Split or dual, each with its own voices, volume, octave and hold.</p></div>
+      <div><h3>48 sounds, room for 80</h3><p>All of them its own, and an ensemble of three delay lines behind them.</p></div>
+      <div><h3>A sequencer you play into</h3><p>REC waits for your first key. Eight memories of up to 288 notes, which link and repeat.</p></div>
+      <div><h3>What 1984 did not have</h3><p>Velocity, pressure, an arpeggiator, delay, space, sound over USB and MIDI clock.</p></div>
+    </div>
+  </section>
+  <section class="sec"><h2 class="tag">How close to an SX-240</h2><dl>
+    <dt>Documented</dt><dd>The circuits, after OpenAM-SX240's analysis of them, by Alan Marcero.</dd>
+    <dt>Measured</dt><dd>DCO-8 itself: pitch, filter, envelopes and LFO, number by number. <a href="https://github.com/fresh10160-png/dco8/blob/main/docs/ACCURACY.md">All of it</a>.</dd>
+    <dt>Estimated</dt><dd>How it sounds beside the original. No SX-240 was at hand.</dd>
+    <dt>Not Kawai's</dt><dd>No ROM, samples or patches of Kawai's are in it. The 48 sounds are its own.</dd>
+    <dt>Tested</dt><dd>In a simulator and on an emulation of the chip. Version 0.3.0 has not been confirmed on a real FM-1 yet.</dd>
+  </dl></section>
+  <section class="sec"><h2 class="tag">Two synths</h2>
+    <p>Old synths, rebuilt inside the FM-1. Its keys, its four knobs and its screen are all there is. Free, open, one synth at a time.</p>
+    <div class="boxes">
+      <a href="https://fresh10160-png.github.io/wave8/"><b>SCAN-8</b><span class="small">After the PPG Wave 2.2 of 1982.</span></a>
+      <a href="#top"><b>DCO-8</b><span class="small">After the Kawai SX-240 of 1984. You are here.</span></a>
+    </div>
+    <p style="margin-top:20px">They live in <a href="https://ungiftedkids.github.io/">fresh's playground for ungifted kids</a>, with three grooveboxes, a tape recorder and Bitey, which needs only the phone.</p>
+  </section>
+</main>
+<footer><div class="wrap">
+  <nav aria-label="Pages"><a href="install/">Install</a><a href="emu/">Emulator</a><a href="manual/">Manual</a><a href="https://github.com/fresh10160-png/dco8">Source</a><a href="https://github.com/fresh10160-png/dco8/releases/download/v{{VERSION}}/{{PKG}}">{{PKG}}</a></nav>
+  <p class="small">You install it at your own risk; the installer can put M-VAVE's own firmware back. MPL-2.0. Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. The analog models follow OpenAM-SX240 by Alan Marcero (MIT). Kawai, SX-240, M-VAVE and FM-1 are names of their owners. DCO-8 is not affiliated with any of them.</p>
+</div></footer>
+<script>
+/*WINDOW*/
+if (still) paint(rest); else { const t0 = performance.now(), go = t => { const u = Math.min(1, (t - t0) / D); run(Math.max(0, u)); if (u < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+/* DCO-8's pages, in the colours of its own screen, on the skeleton the playground's other firmwares have. SPDX-License-Identifier: MPL-2.0 */
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(FONTS/Barlow-400.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(FONTS/Barlow-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 600; font-display: swap; src: url(FONTS/BarlowSemiCondensed-600.woff2) format("woff2"); }
+@font-face { font-family: BarlowSC; font-weight: 700; font-display: swap; src: url(FONTS/BarlowSemiCondensed-700.woff2) format("woff2"); }
+:root { --ground: #0b0808; --hi: #2a100d; --glass: #000; --edge: #5a201a; --cap: linear-gradient(#3b2b29, #211817 55%, #171010); --print: #fdf5f3; --soft: #cdbdb9; --hot: #ff5a45; --ink: #160504; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body { margin: 0; color: var(--print); font: 17px/1.55 Barlow, "Helvetica Neue", Arial, sans-serif; -webkit-text-size-adjust: 100%; background: linear-gradient(var(--hi), var(--ground) 46rem); }
+.wrap { max-width: 62rem; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3, .key, .tag, .name, button { font-family: BarlowSC, "Arial Narrow", Arial, sans-serif; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0 0 1em; max-width: 60ch; }
+a { color: inherit; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--print); outline-offset: 3px; border-radius: 4px; }
+.small { font-size: 15px; color: var(--soft); }
+.sec { border-top: 2px solid var(--hot); padding: 0 0 26px; margin: 0; }
+.tag { display: inline-block; background: var(--hot); color: var(--ink); font-weight: 700; font-size: 20px; padding: 3px 14px 4px; margin: 0 0 18px; }
+.num { color: var(--hot); margin-right: 6px; } .tag .num { color: inherit; margin-right: 9px; }
+header .wrap { padding-top: 14px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; font-size: 18px; }
+.top b { font: 700 18px/1.2 BarlowSC, Arial, sans-serif; letter-spacing: .04em; }
+/* the window: what this synth draws on its own screen, and its name and version beside it */
+.front { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.win { background: var(--glass); border-radius: 9px; box-shadow: 0 0 0 3px var(--edge), inset 0 3px 12px #000; padding: 10px; }
+.win canvas { display: block; width: 100%; aspect-ratio: 16 / 7; }
+.name { font-weight: 700; font-size: clamp(34px, 6vw, 62px); line-height: 1.02; } .name small { display: block; font-size: 24px; margin-top: .4em; } .name small i { font-style: normal; color: var(--hot); margin-right: .38em; }
+h1 { font-size: clamp(33px, 7.4vw, 58px); font-weight: 700; margin: 26px 0 10px; max-width: 20ch; }
+.lede { font-size: 20px; max-width: 46ch; margin: 0 0 24px; }
+.test { border: 2px solid currentColor; border-radius: 6px; padding: 12px 16px; margin: 0 0 24px; max-width: 60ch; }
+.keys { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 34px; }
+.key, button { border: 0; cursor: pointer; font-weight: 700; font-size: 19px; line-height: 1.2; display: inline-block; min-height: 58px; padding: 17px 24px; border-radius: 7px; text-decoration: none; color: var(--print); background: var(--cap); box-shadow: 0 0 0 2px var(--edge), inset 0 1px 0 rgba(255, 255, 255, .18), 0 5px 7px 1px rgba(0, 0, 0, .38); }
+.key.on, .key:hover, button:hover:not(:disabled) { background: var(--hot); color: var(--ink); } .key:active, button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: default; }
+.steps { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.steps h3, .two h3 { font-size: 22px; margin: 0 0 6px; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0 0 22px; } .shots img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 3px var(--edge); image-rendering: pixelated; }
+.two { display: grid; gap: 8px 34px; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } .two p { margin-bottom: 1.1em; }
+dl { margin: 0; display: grid; gap: 12px 24px; grid-template-columns: max-content 1fr; } dt { font-weight: 600; } dd { margin: 0; max-width: 60ch; }
+.boxes { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } .boxes a { display: block; text-decoration: none; background: var(--glass); border-radius: 8px; padding: 16px 18px; box-shadow: 0 0 0 2px var(--hot); } .boxes b { font: 700 27px/1.1 BarlowSC, Arial, sans-serif; display: block; }
+footer { border-top: 2px solid var(--hot); padding: 18px 0 40px; } nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 14px; font-weight: 600; } nav a { padding: 6px 0; }
+@media (max-width: 36rem) { .front { grid-template-columns: 1fr; gap: 16px; } .name { display: flex; align-items: baseline; justify-content: space-between; } .name small { margin: 0; font-size: 20px; } dl { display: block; } dd { margin: 0 0 14px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

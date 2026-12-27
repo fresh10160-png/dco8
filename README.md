@@ -31,7 +31,8 @@ of the 48 sounds without a late block, both cores at work. Not yet on a real FM-
 ## What is where
 
 - `app/dsp/engine.c` the sound, `app/dsp/seq.c` the notes and the sequencer, `app/app.c` the screen and the panel
-- `app/tools/` makes the tones and the site
+- `app/tools/` makes the tones
+- `app/site/` the site's pages, built by `app/tools/site.sh`
 - `docs/ACCURACY.md` how close it is; `tests/` the tests on a computer
 - `base/` [fm1-base](https://github.com/charlesvestal/fm1-base), a submodule
 

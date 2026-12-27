@@ -1,0 +1,22 @@
+/* the installer and the backup, on the same front */
+header .wrap { padding-bottom: 8px; }
+.top button { min-height: 0; padding: 6px 0; font: 400 18px/1.4 Barlow, "Hiragino Sans", "Noto Sans JP", sans-serif; background: none; box-shadow: none; text-decoration: underline; text-decoration-color: var(--hot); text-decoration-thickness: 2px; text-underline-offset: 3px; } .top button:hover:not(:disabled) { background: none; color: var(--print); }
+h1 { margin-top: 0; font-size: 40px; max-width: none; } .front { margin: 0 0 30px; }
+h3 { font-size: 20px; margin: 20px 0 6px; }
+ol { margin: 0 0 1.2em; padding-left: 1.3em; } li { margin: 0 0 .4em; max-width: 60ch; } li::marker { color: var(--hot); font-weight: 600; }
+.go { margin: 0 0 16px; } .go button, .go .key { min-width: 14rem; font-size: 23px; min-height: 64px; text-align: center; } .go .key { padding-top: 19px; }
+#go:not(:disabled) { background: var(--hot); color: var(--ink); }
+progress { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#status { margin: 10px 0 0; min-height: 1.6em; font-weight: 600; }
+#alert { font-weight: 600; margin: 0; border-left: 4px solid var(--hot); padding-left: 12px; } #alert:empty { display: none; }
+#log { max-height: 11em; overflow-y: auto; overscroll-behavior: contain; font-size: 12px; white-space: pre-wrap; color: var(--soft); background: var(--glass); border-radius: 8px; box-shadow: 0 0 0 2px var(--edge); padding: 10px 12px; margin: 14px 0 0; } #log:empty { display: none; }
+#portlist { list-style: none; padding: 0; } #portlist li { display: flex; gap: 14px; align-items: center; } #portlist button { min-height: 44px; padding: 10px 16px; font-size: 16px; }
+details { margin-top: 14px; } summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+.more { background: var(--glass); border-radius: 8px; box-shadow: 0 0 0 2px var(--edge); padding: 4px 16px; margin: 0 0 16px; } .more > :last-child { margin-bottom: 14px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; } .opt input { flex: none; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--hot); }
+textarea { width: 100%; font: 12px/1.4 ui-monospace, Menlo, monospace; border: 0; border-radius: 8px; box-shadow: 0 0 0 2px var(--edge); padding: 10px; background: var(--ground); color: var(--print); }
+input[type=file] { font: inherit; font-size: 15px; max-width: 100%; padding: 8px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+dialog { max-width: 30rem; width: calc(100% - 32px); border: 0; border-radius: 10px; padding: 22px; background: var(--hi); color: var(--print); box-shadow: 0 0 0 3px var(--hot), 0 14px 60px rgba(0, 0, 0, .7); }
+dialog::backdrop { background: rgba(0, 0, 0, .75); } dialog h2 { margin: 0 0 12px; font-size: 26px; } .actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: flex-end; margin-top: 22px; }
+[hidden] { display: none !important; }

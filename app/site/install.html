@@ -1,0 +1,74 @@
+<body>
+<header><div class="wrap">
+  <div class="top"><a href="../"><b>{{NAME}}</b></a><button type="button" id="lang" lang="ja">日本語</button></div>
+  <h1 data-t="title">Install {{NAME}}</h1>
+  <!--TEST-->
+  <div class="front" aria-hidden="true">
+    <div class="win"><canvas id="win" width="1200" height="525"></canvas></div>
+    <div class="name"><span>{{NAME}}</span><small><i id="word">VERSION</i><span id="count">{{VERSION}}</span></small></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="sec"><h2 class="tag"><span class="num">1</span><span data-t="s1"></span></h2>
+    <p data-t="s1t"></p>
+    <p class="go"><a class="key baklink" href="../backup/" target="_blank" rel="noopener"><span data-t="backuplink"></span><span class="sr" data-t="newtab"></span></a></p>
+  </section>
+  <section class="sec"><h2 class="tag"><span class="num">2</span><span data-t="s2"></span></h2>
+    <ol>
+      <li data-t="on"></li>
+      <li data-t="cable"></li>
+      <li data-t="press"></li>
+    </ol>
+    <p class="go"><button type="button" id="go" disabled data-t="install">Install</button></p>
+    <label class="sr" for="bar" data-t="progress">Progress</label>
+    <progress id="bar" max="100" value="0"></progress>
+    <p id="status" role="status"></p>
+    <p id="alert" role="alert"></p>
+    <div id="portpick" hidden>
+      <h3 data-t="pickh">Is the FM-1 under another name?</h3>
+      <p class="small" data-t="pickwhy"></p>
+      <ul id="portlist" class="small"></ul>
+      <p id="pickstatus" role="status"></p>
+    </div>
+    <pre id="log" tabindex="0" aria-label="Log"></pre>
+    <details id="mbootopt" hidden><summary data-t="option"></summary>
+      <p class="opt"><input type="checkbox" id="mboot"><label for="mboot" data-t="mboot"></label></p>
+      <p class="small"><span data-t="mbootwhy"></span> <a href="https://github.com/jvitkauskas/m-bootloader" target="_blank" rel="noopener">github.com/jvitkauskas/m-bootloader</a></p>
+    </details>
+  </section>
+  <section class="sec"><h2 class="tag"><span class="num">3</span><span data-t="s3"></span></h2>
+    <p data-t="s3t"></p>
+    <p class="go"><a class="key" id="manualkey" href="../manual/#first-minutes" data-t="read"></a></p>
+  </section>
+  <details class="more"><summary data-t="stockh">Back to the stock firmware</summary>
+    <p class="small" data-t="stockwhy"></p>
+    <ol class="small">
+      <li><span data-t="stock1"></span> <a id="stocklink" href="https://yms-file-store.oss-cn-hongkong.aliyuncs.com/software/firmware/FM-1.fwsc">FM-1.fwsc</a></li>
+      <li><label for="stockfile" data-t="stock2">Choose the file you downloaded:</label><br><input type="file" id="stockfile" accept=".fwsc"></li>
+      <li data-t="stock3"></li>
+    </ol>
+    <p><button type="button" id="stockgo" disabled data-t="stockinstall">Install the stock firmware</button></p>
+    <p class="small"><span data-t="shown"></span> <span data-t="back"></span> <a href="https://www.m-vave.com/download" target="_blank" rel="noopener">www.m-vave.com/download</a></p>
+  </details>
+  <details class="more"><summary data-t="crash"></summary>
+    <p class="small"><span data-t="brick"></span> <a href="https://github.com/hugelton/felucca-bsp/tree/main/tools" data-t="bricklink">recovering an FM-1 that won't start</a></p>
+    <p class="small" data-t="reportwhy"></p>
+    <p><button type="button" id="reportgo" data-t="reportread">Read the crash report</button> <button type="button" id="reportcopy" hidden data-t="reportcopy">Copy</button></p>
+    <p id="reportstatus" role="status"></p>
+    <label class="sr" for="report" data-t="reportlabel">Crash report</label>
+    <textarea id="report" readonly hidden rows="14"></textarea>
+  </details>
+</main>
+<dialog id="appask" aria-labelledby="appaskh"><form method="dialog"><h2 id="appaskh"></h2><div id="appaskt"></div><div class="actions" id="appaskrow"></div></form></dialog>
+<dialog id="confirm" aria-labelledby="confirmh"><form method="dialog">
+  <h2 id="confirmh" data-t="confirmh"></h2>
+  <p><strong data-t="bakh">Back up first.</strong> <span data-t="confirmbak"></span></p>
+  <p class="opt"><input type="checkbox" id="bakok"><label for="bakok" data-t="bakok"></label></p>
+  <p data-t="confirm1"></p>
+  <p id="confirmboot" data-t="confirmboot"></p>
+  <div class="actions"><button type="submit" value="cancel" data-t="confirmcancel"></button><button type="submit" id="confirmgo" value="go" disabled data-t="confirmgo"></button></div>
+</form></dialog>
+<footer><div class="wrap">
+  <p class="small">{{NAME}} is built on fm1-base by Charles Vestal and felucca-bsp, from Felucca by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments</a>. Fonts: Barlow (SIL OFL 1.1). The analog models follow OpenAM-SX240 by Alan Marcero (MIT). Kawai, SX-240, M-VAVE and FM-1 are names of their owners; DCO-8 is not affiliated with any of them.<br>
+  <span data-t="license"></span> <a href="{{REPO}}">{{REPO}}</a></p>
+</div></footer>
