@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MPL-2.0
+# What the site offers for download, as a release: GitHub counts a release's downloads, a page's it does not.
+# Actions, "Release what the site offers", Run workflow. The version, the files with their sums and the words are in .github/release/.
+name: Release what the site offers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the files, check their sums, make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: sh .github/release/make.sh
