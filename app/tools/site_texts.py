@@ -68,13 +68,15 @@ p = out / "backup/index.html"; s = p.read_text(encoding="utf-8")
 s = once(once(s, "</style>", dark + "button, label.pick { border-radius: 7px; padding: .7em 1.3em; } .card { border-radius: 8px; }\n</style>"), "</title>\n", "</title>\n" + ICON)
 s = once(s, f"<h1>Back up {NAME}</h1>", f'<p><a href="../">{NAME}</a></p>\n<h1>Back up {NAME}</h1>')
 p.write_text(s, encoding="utf-8")
-# the fonts inside the pages, and nothing drawn before they are ready: no other font shows first
-def fonts(narrow):
+# the fonts inside the pages, and nothing drawn before they are ready: no other font shows, first or later
+def fonts(narrow, more=""):
     face = lambda family, weight, f: f'@font-face {{ font-family: {family}; font-weight: {weight}; font-display: block; src: url(data:font/woff2;base64,{base64.b64encode((out / "fonts" / (f + ".woff2")).read_bytes()).decode()}) format("woff2"); }}\n'
-    return ("<style>\n" + face("Barlow", 400, "Barlow-400") + face("Barlow", 600, "Barlow-600") + face(narrow, 600, "BarlowSemiCondensed-600") + face(narrow, 700, "BarlowSemiCondensed-700") + ".wait body { visibility: hidden; }\n</style>\n"
+    return ("<style>\n" + face("Barlow", 400, "Barlow-400") + face("Barlow", 600, "Barlow-600") + (face(narrow, 600, "BarlowSemiCondensed-600") + face(narrow, 700, "BarlowSemiCondensed-700") if narrow else "")
+            + "code, kbd, pre, textarea { font-family: inherit !important; } ::file-selector-button { font: inherit; }\n.wait body { visibility: hidden; }\n" + more + "</style>\n"
             '<script>(d => { const c = d.documentElement.classList, go = () => c.remove("wait"); c.add("wait"); setTimeout(go, 1000); Promise.all([...d.fonts].map(f => f.load())).then(go, go); })(document);</script>\n')
-for page, narrow in (("index.html", "BarlowSC"), ("install/index.html", "BarlowSC"), ("emu/index.html", "'Barlow Semi Condensed'"), ("backup/index.html", "'Barlow Semi Condensed'")):
+for page, narrow, more in (("index.html", "BarlowSC", ""), ("install/index.html", "BarlowSC", ""), ("manual/index.html", None, 'html body { font-family: Barlow, "Helvetica Neue", Helvetica, Arial, sans-serif; }\n'),
+                           ("emu/index.html", "'Barlow Semi Condensed'", ""), ("backup/index.html", "'Barlow Semi Condensed'", "")):
     p = out / page
     if not p.exists(): continue
-    s = p.read_text(encoding="utf-8").replace('<link rel="stylesheet" href="../fonts/fonts.css">\n', ""); assert "<style>" in s, page
-    p.write_text(s.replace("<style>", fonts(narrow) + "<style>", 1), encoding="utf-8")
+    s = p.read_text(encoding="utf-8").replace('<link rel="stylesheet" href="../fonts/fonts.css">\n', "").replace(" → ", " > "); assert "<style>" in s, page
+    p.write_text(s.replace("<style>", fonts(narrow, more) + "<style>", 1), encoding="utf-8")
