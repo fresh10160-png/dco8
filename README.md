@@ -8,11 +8,8 @@ An eight-voice synth for the M-VAVE FM-1, after the Kawai SX-240 of 1984.
 
 ![DCO-8: eight ramps coming into tune, and three of its screens](docs/img/poster.png)
 
-**[Install](https://fresh10160-png.github.io/dco8/install/)** from Chrome or Edge, Android included, with the FM-1 on USB ·
-**[Listen](https://fresh10160-png.github.io/dco8/demo.mp3)** ·
-**[Try it in the browser](https://fresh10160-png.github.io/dco8/emu/)** ·
-**[Manual](https://fresh10160-png.github.io/dco8/manual/)** ·
-**[All of the playground](https://ungiftedkids.github.io/)**
+**[Install](https://fresh10160-png.github.io/dco8/install/)** · **[Read about it](https://fresh10160-png.github.io/dco8/)** ·
+**[Try it in the browser](https://fresh10160-png.github.io/dco8/emu/)** · **[Manual](https://fresh10160-png.github.io/dco8/manual/)** · **[All of the playground](https://ungiftedkids.github.io/)**
 
 - **Two DCOs a voice.** Saw, pulse, moving pulse, sub; a second one with coarse and fine tuning; BRASS lets the first
   through only while the second is up. Every pitch is a whole count of one 3.99 MHz crystal.
@@ -31,6 +28,13 @@ Sounds and sequences kept in DCO-8 0.1 or 0.2 are not carried over: 0.3 was writ
 In fm1-base's simulator and in [fm1-emu](https://github.com/joakimeriksson/fm1-emu)'s emulation of the chip: eight notes on each
 of the 48 sounds without a late block, both cores at work. Not yet on a real FM-1, and never beside a real SX-240.
 
+## What is where
+
+- `app/dsp/engine.c` the sound, `app/dsp/seq.c` the notes and the sequencer, `app/app.c` the screen and the panel
+- `app/tools/` makes the tones and the site
+- `docs/ACCURACY.md` how close it is; `tests/` the tests on a computer
+- `base/` [fm1-base](https://github.com/charlesvestal/fm1-base), a submodule
+
 ## Build
 
 ```sh
@@ -41,8 +45,6 @@ base/tools/get_toolchain.sh; base/tools/setup_toolchain.sh   # once: JieLi's com
 ./build.sh                           # the package: app/build/dco-8.fwsc
 tests/run_tests.sh
 ```
-
-`app/dsp/engine.c` is the sound, `app/dsp/seq.c` the notes and the sequencer, `app/app.c` the screen and the panel.
 
 ## Licence
 
